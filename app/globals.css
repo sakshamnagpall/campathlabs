@@ -1,26 +1,258 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --crimson: #a74b4f;
+  --crimson-deep: #7f3538;
+  --crimson-light: #c8898d;
+  --crimson-pale: #f6edee;
+  --charcoal: #20262b;
+  --charcoal-mid: #39424a;
+  --warm-white: #fbf9f8;
+  --white: #ffffff;
+  --text: #252b32;
+  --muted: #67717c;
+  --border: #e8d8d9;
+  --gold: #d0a35f;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--white);
+  color: var(--text);
+  font-family: var(--font-plus-jakarta), sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-lora), serif;
+  letter-spacing: -0.01em;
+}
+
+.font-display {
+  font-family: var(--font-lora), serif;
+}
+
+.font-ui {
+  font-family: var(--font-plus-jakarta), sans-serif;
+}
+
+.font-stat {
+  font-family: var(--font-sora), sans-serif;
+}
+
+.container-shell {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  padding-inline: 48px;
+}
+
+.section-pad {
+  padding-block: 88px;
+}
+
+.page-fade {
+  animation: pageFade 0.32s ease-out;
+}
+
+.hero-grid {
+  position: relative;
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(167, 75, 79, 0.16), transparent 40%),
+    radial-gradient(circle at 84% 16%, rgba(127, 53, 56, 0.12), transparent 42%),
+    linear-gradient(180deg, #20262b 0%, #1c2227 100%);
+  background-size: auto, auto, auto;
+  overflow: hidden;
+}
+
+.hero-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0) 30%);
+  opacity: 0.35;
+  animation: none;
+  pointer-events: none;
+}
+
+.glass-tile {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+.shadow-crimson {
+  box-shadow: 0 10px 24px rgba(127, 53, 56, 0.18);
+}
+
+.logo-pulse {
+  animation: none;
+}
+
+.stagger-up {
+  opacity: 0;
+  animation: staggerUp 0.7s ease forwards;
+}
+
+.trust-item {
+  opacity: 0;
+  animation: slideLeft 0.55s ease forwards;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal.visible .reveal-child {
+  animation: staggerUp 0.6s ease both;
+}
+
+.cta-anim {
+  background-size: 120% 120%;
+  animation: ctaFlow 16s ease-in-out infinite;
+}
+
+.wa-bounce {
+  animation: waBounce 0.65s ease both;
+}
+
+.wa-ring::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 9999px;
+  border: 2px solid rgba(37, 211, 102, 0.5);
+  animation: waRing 3s ease-out infinite;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  transition: all 0.2s ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--crimson-light);
+  outline-offset: 2px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(167, 75, 79, 0.12);
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes staggerUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes particles {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-70px);
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ctaFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes logoPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes waBounce {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes waRing {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.8);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@media (max-width: 900px) {
+  .container-shell {
+    padding-inline: 24px;
+  }
+
+  .section-pad {
+    padding-block: 64px;
+  }
 }
